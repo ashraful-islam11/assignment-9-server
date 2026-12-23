@@ -93,6 +93,14 @@ export async function stripeWebhookHandler(req, res) {
         console.error("webhook signature error", err.message);
         return res.status(400).send(`Webhook Error: ${err.message}`);
       }
+    } else if (process.env.NODE_ENV === "production") {
+      // Never accept unsigned webhook payloads in production.
+      console.error(
+        "STRIPE_WEBHOOK_SECRET is missing or still a placeholder in production"
+      );
+      return res
+        .status(503)
+        .json({ message: "Stripe webhook is not configured." });
     } else {
       // Local/dev fallback while the webhook secret is a placeholder.
       try {

@@ -4,4 +4,3 @@ node_modules
 !.env.example
 .vercel
 npm-debug.log*
-/src/seedAdmin.js
